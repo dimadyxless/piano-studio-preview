@@ -1,0 +1,53 @@
+/* Olive and champagne palette approved for the whole site, 30 November 2026. */
+body {
+  --out: #E5D8B8;
+  --bg: #F8F6F0;
+  --card: #E5D8B8;
+  --ink: #303822;
+  --text: #303822;
+  --mute: #626B43;
+  --line: #CEC09D;
+  --beige: #B99A5E;
+  --beige-d: #D3BA85;
+  --beige-t: #EEE5D0;
+}
+body :is(.hero,.pricing,.tune,.btn--dark,.skip) {
+  color: #E5D8B8;
+}
+body :is(.hero__title,.hero__link,.pricing__head h2,.tile__t,.tile__count,.tune h2,.tune__link) {
+  color: #E5D8B8;
+}
+body :is(.hero__sub,.pricing__head p,.tile__alt,.tile__per,.pricing__foot,.tune__text p) {
+  color: #E5D8B8;
+}
+body .tile__sum { color: #B99A5E; }
+body :is(.tile,.tile__alt) { border-color: #626B43; }
+body .community .art i { background: #B99A5E; }
+body .community .source:hover { color: #626B43; }
+/* Small text on champagne cards needs stronger contrast than medium olive. */
+body :is(.card p,.teacher__role) { color: #303822; }
+/* Blend only the decorative artwork's dark backdrop into the olive panels.
+   Portraits, program images, logos and service icons keep their original colours. */
+body .hero__art { mix-blend-mode: lighten; }
+body .tune { isolation: isolate; }
+body .tune__art { mix-blend-mode: lighten; }
+body :is(.hero,.pricing,.tune) :focus-visible { outline-color: #E5D8B8; }
+
+/* Inner pages: dark panels and the gallery viewer. */
+body :is(.quote,.quote h2,.quote p,.quote__links span,.stats,.stats b,.stats span,.pricecard,.pricecard__label,.pricecard .price__count,.pricecard .price__alt,.pricecard .price__alt b,.pricecard .price__term,.tune__addr span,.filters__btn[aria-selected="true"],.lightbox,.lightbox__cap,.lightbox__close,.lightbox__nav) { color:#E5D8B8; }
+body .lightbox { background:rgba(48,56,34,.97); }
+body :is(.quote__links a,.pricecard .price__alt) { border-color:#626B43; }
+body .quote__links a { background:rgba(229,216,184,.06); }
+/* Darker secondary text on champagne surfaces maintains readable contrast. */
+body :is(.card,.teacher__card,.row,.who__grid li,.faq details,.facts__grid li,.steps li,.channels__grid a,.factsdl,.next__link,.picker fieldset) { --mute:#303822; }
+body .hero__link--dark { color:var(--ink); }
+body .pathsvg stop:first-child { stop-color:#B99A5E; }
+body .pathsvg stop:last-child { stop-color:#626B43; }
+body .pathsvg__flag :is(line,path) { stroke:#626B43; }
+body .pathsvg__flag path { fill:#F8F6F0; }
+body .pathsvg__flag:last-child :is(line,path) { stroke:#303822; }
+body .pathsvg__flag:last-child path { fill:#303822; }
+body :is(.educator__photo figcaption,.credential-card span,.credential-card small,.credentials-other) { color:var(--mute); }
+body .credential-card img { background:var(--card); }
+body :is(.credentials summary,.credential-card):focus-visible { outline-color:var(--ink); }
+body :is(.quote,.stats,.pricecard,.lightbox) :focus-visible { outline-color:#E5D8B8; }
