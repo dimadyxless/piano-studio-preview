@@ -205,22 +205,3 @@
   $$('.why, .courses, .teacher, .pathcard, .quote, .stats, .who, .facts, .how, .next, .channels').forEach(s => gsap.from(s.children, { y: 22, opacity: 0, duration: .7, stagger: .07, ease: 'power3.out', scrollTrigger: { trigger: s, start: 'top 85%', once: true } }));
   $$('.about__art img, .phero__art img').forEach(im => gsap.fromTo(im, { y: -16 }, { y: 16, ease: 'none', scrollTrigger: { trigger: im.closest('div'), start: 'top bottom', end: 'bottom top', scrub: true } }));
 })();
-
-/* Keep tel links native; copying provides an explicit desktop alternative. */
-(() => {
- document.querySelectorAll('a[href="tel:+79821493631"]').forEach((link, index) => {
-  const button = document.createElement('button'), status = document.createElement('span');
-  button.type = 'button'; button.className = 'copy-phone'; button.textContent = 'Скопировать номер';
-  status.className = 'copy-status'; status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite');
-  link.after(button); button.after(status);
-  button.addEventListener('click', async () => {
-   try { await navigator.clipboard.writeText('+79821493631'); status.textContent = 'Номер скопирован'; }
-   catch {
-    status.textContent = 'Копирование недоступно. Выделите номер и скопируйте вручную.';
-    let input = status.querySelector('input');
-    if (!input) { input = document.createElement('input'); input.className = 'copy-manual'; input.readOnly = true; input.value = '+79821493631'; input.setAttribute('aria-label', 'Номер телефона для ручного копирования'); status.append(input); }
-    input.focus(); input.select();
-   }
-  });
- });
-})();

@@ -44,10 +44,6 @@ body :is(.quote,.stats,.pricecard,.lightbox) :focus-visible { outline-color:var(
 body .hero__link { color:var(--ink); }
 body .hero .hero__link { color:var(--on-dark); }
 body .educator__number { color:var(--ink); }
-.copy-phone { display:inline-flex;align-items:center;min-height:44px;padding:8px 10px;border:1px solid currentColor;border-radius:12px;background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer;max-width:100%; }
-.copy-phone:hover { text-decoration:underline;text-underline-offset:3px; }
-.copy-status { display:block;font-size:13px;overflow-wrap:anywhere; }
-.copy-manual { display:block;max-width:100%;min-height:44px;padding:8px;border:1px solid currentColor;border-radius:8px;background:var(--bg);color:var(--ink);font:inherit; }
 .gallery-message { color:var(--on-dark);font:400 16px/1.6 var(--ft);text-align:center; }
 .gallery-message .btn { margin:12px auto; }
 .lightbox.is-loading .lightbox__nav,.lightbox.has-error .lightbox__nav { visibility:hidden; }
@@ -56,7 +52,4 @@ body .educator__number { color:var(--ink); }
 .draft-panel input { width:20px;height:20px;flex:none;margin-top:3px;accent-color:var(--ink); }
 .draft-panel p { font-size:13px;margin:8px 0; }
 .draft-panel .intake__actions { flex-wrap:wrap; }
-@media print { .draft-panel,.copy-phone,.copy-status,.copy-manual { display:none!important; } }
-
-.footer-phone + .copy-phone { margin-inline-start:8px; margin-block:4px; }
-.copy-status:empty { display:none; }
+@media print { .draft-panel { display:none!important; } }
