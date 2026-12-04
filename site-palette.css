@@ -1,53 +1,62 @@
 /* Olive and champagne palette approved for the whole site, 30 November 2026. */
-body {
-  --out: #E5D8B8;
-  --bg: #F8F6F0;
-  --card: #E5D8B8;
-  --ink: #303822;
-  --text: #303822;
-  --mute: #626B43;
-  --line: #CEC09D;
-  --beige: #B99A5E;
-  --beige-d: #D3BA85;
-  --beige-t: #EEE5D0;
-}
 body :is(.hero,.pricing,.tune,.btn--dark,.skip) {
-  color: #E5D8B8;
+  color: var(--on-dark);
 }
-body :is(.hero__title,.hero__link,.pricing__head h2,.tile__t,.tile__count,.tune h2,.tune__link) {
-  color: #E5D8B8;
+body :is(.hero__title,.pricing__head h2,.tile__t,.tile__count,.tune h2,.tune__link) {
+  color: var(--on-dark);
 }
 body :is(.hero__sub,.pricing__head p,.tile__alt,.tile__per,.pricing__foot,.tune__text p) {
-  color: #E5D8B8;
+  color: var(--on-dark);
 }
-body .tile__sum { color: #B99A5E; }
-body :is(.tile,.tile__alt) { border-color: #626B43; }
-body .community .art i { background: #B99A5E; }
-body .community .source:hover { color: #626B43; }
+body .tile__sum { color: var(--beige); }
+body :is(.tile,.tile__alt) { border-color: var(--olive); }
+body .community .art i { background: var(--beige); }
+body .community .source:hover { color: var(--olive); }
 /* Small text on champagne cards needs stronger contrast than medium olive. */
-body :is(.card p,.teacher__role) { color: #303822; }
+body :is(.card p,.teacher__role) { color: var(--ink); }
 /* Blend only the decorative artwork's dark backdrop into the olive panels.
    Portraits, program images, logos and service icons keep their original colours. */
 body .hero__art { mix-blend-mode: lighten; }
 body .tune { isolation: isolate; }
 body .tune__art { mix-blend-mode: lighten; }
-body :is(.hero,.pricing,.tune) :focus-visible { outline-color: #E5D8B8; }
+body :is(.hero,.pricing,.tune) :focus-visible { outline-color: var(--on-dark); }
 
 /* Inner pages: dark panels and the gallery viewer. */
-body :is(.quote,.quote h2,.quote p,.quote__links span,.stats,.stats b,.stats span,.pricecard,.pricecard__label,.pricecard .price__count,.pricecard .price__alt,.pricecard .price__alt b,.pricecard .price__term,.tune__addr span,.filters__btn[aria-selected="true"],.lightbox,.lightbox__cap,.lightbox__close,.lightbox__nav) { color:#E5D8B8; }
-body .lightbox { background:rgba(48,56,34,.97); }
-body :is(.quote__links a,.pricecard .price__alt) { border-color:#626B43; }
-body .quote__links a { background:rgba(229,216,184,.06); }
+body :is(.quote,.quote h2,.quote p,.quote__links span,.stats,.stats b,.stats span,.pricecard,.pricecard__label,.pricecard .price__count,.pricecard .price__alt,.pricecard .price__alt b,.pricecard .price__term,.tune__addr span,.filters__btn[aria-selected="true"],.lightbox,.lightbox__cap,.lightbox__close,.lightbox__nav) { color:var(--on-dark); }
+body .lightbox { background:rgba(var(--ink-rgb),.97); }
+body :is(.quote__links a,.pricecard .price__alt) { border-color:var(--olive); }
+body .quote__links a { background:rgba(var(--champagne-rgb),.06); }
 /* Darker secondary text on champagne surfaces maintains readable contrast. */
-body :is(.card,.teacher__card,.row,.who__grid li,.faq details,.facts__grid li,.steps li,.channels__grid a,.factsdl,.next__link,.picker fieldset) { --mute:#303822; }
+body :is(.card,.teacher__card,.row,.who__grid li,.faq details,.facts__grid li,.steps li,.channels__grid a,.factsdl,.next__link,.picker fieldset) { --mute:var(--ink); }
 body .hero__link--dark { color:var(--ink); }
-body .pathsvg stop:first-child { stop-color:#B99A5E; }
-body .pathsvg stop:last-child { stop-color:#626B43; }
-body .pathsvg__flag :is(line,path) { stroke:#626B43; }
-body .pathsvg__flag path { fill:#F8F6F0; }
-body .pathsvg__flag:last-child :is(line,path) { stroke:#303822; }
-body .pathsvg__flag:last-child path { fill:#303822; }
+body .pathsvg stop:first-child { stop-color:var(--beige); }
+body .pathsvg stop:last-child { stop-color:var(--olive); }
+body .pathsvg__flag :is(line,path) { stroke:var(--olive); }
+body .pathsvg__flag path { fill:var(--bg); }
+body .pathsvg__flag:last-child :is(line,path) { stroke:var(--ink); }
+body .pathsvg__flag:last-child path { fill:var(--ink); }
 body :is(.educator__photo figcaption,.credential-card span,.credential-card small,.credentials-other) { color:var(--mute); }
 body .credential-card img { background:var(--card); }
 body :is(.credentials summary,.credential-card):focus-visible { outline-color:var(--ink); }
-body :is(.quote,.stats,.pricecard,.lightbox) :focus-visible { outline-color:#E5D8B8; }
+body :is(.quote,.stats,.pricecard,.lightbox) :focus-visible { outline-color:var(--on-dark); }
+
+/* Link contrast follows the surface, not the reused class name. */
+body .hero__link { color:var(--ink); }
+body .hero .hero__link { color:var(--on-dark); }
+body .educator__number { color:var(--ink); }
+.copy-phone { display:inline-flex;align-items:center;min-height:44px;padding:8px 10px;border:1px solid currentColor;border-radius:12px;background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer;max-width:100%; }
+.copy-phone:hover { text-decoration:underline;text-underline-offset:3px; }
+.copy-status { display:block;font-size:13px;overflow-wrap:anywhere; }
+.copy-manual { display:block;max-width:100%;min-height:44px;padding:8px;border:1px solid currentColor;border-radius:8px;background:var(--bg);color:var(--ink);font:inherit; }
+.gallery-message { color:var(--on-dark);font:400 16px/1.6 var(--ft);text-align:center; }
+.gallery-message .btn { margin:12px auto; }
+.lightbox.is-loading .lightbox__nav,.lightbox.has-error .lightbox__nav { visibility:hidden; }
+.draft-panel { padding:18px;border:1px solid var(--line);border-radius:14px;margin:20px 0;background:var(--bg); }
+.draft-panel label { display:flex;gap:12px;align-items:flex-start;min-height:44px;cursor:pointer; }
+.draft-panel input { width:20px;height:20px;flex:none;margin-top:3px;accent-color:var(--ink); }
+.draft-panel p { font-size:13px;margin:8px 0; }
+.draft-panel .intake__actions { flex-wrap:wrap; }
+@media print { .draft-panel,.copy-phone,.copy-status,.copy-manual { display:none!important; } }
+
+.footer-phone + .copy-phone { margin-inline-start:8px; margin-block:4px; }
+.copy-status:empty { display:none; }

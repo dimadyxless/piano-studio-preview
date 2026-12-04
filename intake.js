@@ -4,6 +4,35 @@
  const $=id=>document.getElementById(id);let step=0;
  const review=$('intake-review');
  const heading=s=>s.querySelector('legend');
+ const draftKey='piano-family-draft-v1', ttl=7*24*60*60*1000;
+ let stored=null, savedValues='';
+ const values=()=>Object.fromEntries(fields.map(f=>[f.id,f.value]));
+ function draftError(){ $('draft-opt-in').checked=false; $('draft-status').textContent='Браузер не разрешил сохранить черновик. Не закрывайте анкету; в конце можно скачать ответы.'; }
+ function removeDraft(){
+  try { localStorage.removeItem(draftKey); stored=null;savedValues='';$('draft-found').hidden=true;return true; }
+  catch { $('draft-status').textContent='Не удалось удалить черновик. Удалите данные этого сайта в настройках браузера.';return false; }
+ }
+ function saveDraft(){
+  if(!$('draft-opt-in').checked)return;
+  try { const data={version:1,expires:Date.now()+ttl,values:values()};localStorage.setItem(draftKey,JSON.stringify(data));savedValues=JSON.stringify(data.values);$('draft-status').textContent='Черновик сохранён на этом устройстве.'; }
+  catch {draftError();}
+ }
+ $('draft-panel').hidden=false;
+ try {
+  const raw=localStorage.getItem(draftKey);
+  if(raw){ stored=JSON.parse(raw);if(stored.version!==1||!Number.isFinite(stored.expires)||stored.expires<=Date.now()||!stored.values||typeof stored.values!=='object'){removeDraft();}else{$('draft-found').hidden=false;} }
+ } catch { removeDraft(); }
+ $('draft-opt-in').onchange=()=>{
+  if($('draft-opt-in').checked){$('draft-found').hidden=true;stored=null;saveDraft();}
+  else if(removeDraft())$('draft-status').textContent='Сохранённый черновик удалён. Ответы остаются только в открытой анкете.';
+ };
+ $('draft-restore').onclick=()=>{
+  if(!stored||stored.expires<=Date.now()){removeDraft();$('draft-status').textContent='Срок хранения черновика истёк.';return;}
+  fields.forEach(f=>{f.value=typeof stored.values[f.id]==='string'?stored.values[f.id].slice(0,f.maxLength>0?f.maxLength:5000):'';});
+  $('draft-opt-in').checked=true;$('draft-found').hidden=true;stored=null;saveDraft();show(0);$('draft-status').textContent='Черновик восстановлен. Дальнейшие изменения сохраняются на этом устройстве.';
+ };
+ $('draft-delete').onclick=()=>{if(removeDraft()){$('draft-opt-in').checked=false;$('draft-status').textContent='Сохранённый черновик удалён.';}};
+ form.addEventListener('input',saveDraft);
  function show(n,focus=true){
   step=n;form.hidden=n===steps.length;review.hidden=n!==steps.length;
   steps.forEach((s,i)=>{s.hidden=i!==n;});
@@ -33,7 +62,7 @@
  $('intake-print').onclick=()=>window.print();
  $('intake-clear').onclick=()=>{$('clear-confirm').hidden=false;$('clear-yes').focus();};
  $('clear-no').onclick=()=>{$('clear-confirm').hidden=true;$('intake-clear').focus();};
- $('clear-yes').onclick=()=>{form.reset();$('intake-answers').replaceChildren();$('copy-text').value='';$('clear-confirm').hidden=true;show(0);};
- window.addEventListener('beforeunload',e=>{if(fields.some(f=>f.value.trim())){e.preventDefault();e.returnValue='';}});
+ $('clear-yes').onclick=()=>{if(!removeDraft())return;$('draft-opt-in').checked=false;$('draft-status').textContent='';form.reset();$('intake-answers').replaceChildren();$('copy-text').value='';$('clear-confirm').hidden=true;show(0);};
+ window.addEventListener('beforeunload',e=>{if(fields.some(f=>f.value.trim()) && (!$('draft-opt-in').checked || JSON.stringify(values())!==savedValues)){e.preventDefault();e.returnValue='';}});
  $('intake-controls').hidden=false;$('intake-progress').hidden=false;show(0,false);
 })();

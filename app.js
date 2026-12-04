@@ -69,7 +69,24 @@
   /* лайтбокс галереи */
   const lb = $('#lightbox'); let gallery = null, items = [], idx = 0, lastFocus = null;
   const media = $('.lightbox__media', lb), cap = $('.lightbox__cap', lb);
-  const loadGallery = () => gallery ? Promise.resolve(gallery) : fetch('gallery.json').then(r => r.json()).then(g => (gallery = g));
+  let galleryRequest = 0;
+  async function loadGallery() {
+    if (gallery) return gallery;
+    const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 12000);
+    try {
+      const response = await fetch('gallery.json', { signal: controller.signal });
+      if (!response.ok) throw new Error('Gallery unavailable');
+      const data = await response.json();
+      if (!data || typeof data !== 'object') throw new Error('Invalid gallery');
+      gallery = data; return data;
+    } finally { clearTimeout(timer); }
+  }
+  function galleryMessage(message, retry) {
+    media.replaceChildren(); const box = document.createElement('div'), text = document.createElement('p');
+    box.className = 'gallery-message'; text.setAttribute('role', retry ? 'alert' : 'status'); text.textContent = message; box.append(text);
+    if (retry) { const button = document.createElement('button'); button.type = 'button'; button.className = 'btn btn--beige'; button.textContent = 'Повторить'; button.onclick = () => openLb(items, idx, true); box.append(button); }
+    media.append(box);
+  }
   function render(playVideo = false) {
     const it = items[idx], d = gallery[it.id]; media.innerHTML = '';
     if (d.video) { const v = document.createElement('video'); v.src = d.video; v.poster = d.poster; v.controls = true; v.playsInline = true; v.preload = 'none'; v.setAttribute('playsinline', ''); media.appendChild(v); if (playVideo) v.play().catch(() => {}); }
@@ -77,16 +94,31 @@
     cap.textContent = it.cap || d.cap || '';
     if (hasGsap && !reduce) gsap.fromTo(media, { opacity: 0, scale: .96 }, { opacity: 1, scale: 1, duration: .4, ease: 'power2.out' });
   }
-  function openLb(list, i) { items = list; idx = i; lastFocus = document.activeElement; loadGallery().then(() => { lb.hidden = false; document.body.style.overflow = 'hidden'; render(true); $('.lightbox__close', lb).focus(); }); }
-  function closeLb() { lb.hidden = true; document.body.style.overflow = ''; media.innerHTML = ''; if (lastFocus) lastFocus.focus(); }
-  const step = d => { idx = (idx + d + items.length) % items.length; render(); };
+  async function openLb(list, i, retry = false) {
+    items = list; idx = i; if (!retry) lastFocus = document.activeElement;
+    const request = ++galleryRequest;
+    lb.hidden = false; lb.classList.remove('has-error'); lb.classList.add('is-loading');
+    media.setAttribute('aria-busy', 'true'); cap.textContent = ''; document.body.style.overflow = 'hidden';
+    galleryMessage('Загружаем фото или видео…', false); $('.lightbox__close', lb).focus();
+    try {
+      await loadGallery(); if (request !== galleryRequest || lb.hidden) return;
+      if (!gallery[items[idx].id]) throw new Error('Missing media');
+      lb.classList.remove('is-loading'); render(true);
+    } catch {
+      if (request !== galleryRequest || lb.hidden) return;
+      gallery = null; lb.classList.remove('is-loading'); lb.classList.add('has-error');
+      galleryMessage('Не удалось загрузить галерею. Проверьте соединение и попробуйте ещё раз.', true);
+    } finally { if (request === galleryRequest) media.removeAttribute('aria-busy'); }
+  }
+  function closeLb() { ++galleryRequest; lb.hidden = true; document.body.style.overflow = ''; media.innerHTML = ''; if (lastFocus) lastFocus.focus(); }
+  const step = d => { if (!gallery || lb.classList.contains('is-loading') || lb.classList.contains('has-error')) return; idx = (idx + d + items.length) % items.length; render(); };
   if (lb) {
     $('.lightbox__close', lb).addEventListener('click', closeLb); $('.lightbox__nav--prev', lb).addEventListener('click', () => step(-1)); $('.lightbox__nav--next', lb).addEventListener('click', () => step(1));
     lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
     document.addEventListener('keydown', e => {
       if (lb.hidden) return;
       if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1);
-      else if (e.key === 'Tab') { const f = $$('button, video', lb), first = f[0], last = f[f.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
+      else if (e.key === 'Tab') { const f = $$('button, video', lb).filter(e => e.checkVisibility({visibilityProperty:true})), first = f[0], last = f[f.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
     });
     const posters = $$('[data-lb], [data-video]');
     const list = posters.map(el => ({ id: el.dataset.lb || el.dataset.video, cap: el.dataset.cap || ($('figcaption', el) || {}).textContent }));
@@ -172,4 +204,23 @@
   /* мягкие появления секций */
   $$('.why, .courses, .teacher, .pathcard, .quote, .stats, .who, .facts, .how, .next, .channels').forEach(s => gsap.from(s.children, { y: 22, opacity: 0, duration: .7, stagger: .07, ease: 'power3.out', scrollTrigger: { trigger: s, start: 'top 85%', once: true } }));
   $$('.about__art img, .phero__art img').forEach(im => gsap.fromTo(im, { y: -16 }, { y: 16, ease: 'none', scrollTrigger: { trigger: im.closest('div'), start: 'top bottom', end: 'bottom top', scrub: true } }));
+})();
+
+/* Keep tel links native; copying provides an explicit desktop alternative. */
+(() => {
+ document.querySelectorAll('a[href="tel:+79821493631"]').forEach((link, index) => {
+  const button = document.createElement('button'), status = document.createElement('span');
+  button.type = 'button'; button.className = 'copy-phone'; button.textContent = 'Скопировать номер';
+  status.className = 'copy-status'; status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite');
+  link.after(button); button.after(status);
+  button.addEventListener('click', async () => {
+   try { await navigator.clipboard.writeText('+79821493631'); status.textContent = 'Номер скопирован'; }
+   catch {
+    status.textContent = 'Копирование недоступно. Выделите номер и скопируйте вручную.';
+    let input = status.querySelector('input');
+    if (!input) { input = document.createElement('input'); input.className = 'copy-manual'; input.readOnly = true; input.value = '+79821493631'; input.setAttribute('aria-label', 'Номер телефона для ручного копирования'); status.append(input); }
+    input.focus(); input.select();
+   }
+  });
+ });
 })();

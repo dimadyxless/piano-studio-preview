@@ -1,3 +1,13 @@
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.virtuousofmusic\.ru(?::[0-9]+)?$ [NC]
 RewriteRule ^ https://virtuousofmusic.ru%{REQUEST_URI} [R=301,L,NE]
+
+# Revalidate documents; cache static files briefly (URLs may be replaced).
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(css|js|woff2|avif|webp|jpg|jpeg|png|svg|ico|mp4)$">
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
+  </FilesMatch>
+</IfModule>
