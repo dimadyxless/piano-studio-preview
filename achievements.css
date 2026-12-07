@@ -1,0 +1,20 @@
+/* Approved results in the site's olive and gold palette. */
+.student-results{margin-block:56px 72px;color:var(--ink)}
+.student-results h2{margin-bottom:20px}
+.student-results .lead{max-width:740px;margin-bottom:28px;line-height:1.7}
+.student-results .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.student-results .result{display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;color:var(--ink)}
+.student-results .result-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:13px;margin-bottom:22px}
+.student-results .award{background:var(--ink);color:var(--card);padding:7px 10px;border-radius:8px}
+.student-results h3{font-size:23px;line-height:1.4;margin:0 0 16px;overflow-wrap:anywhere}
+.student-results .result p{font-size:14px;line-height:1.65;margin:0 0 12px;color:var(--ink)}
+.student-results .result .role{border-top:1px solid var(--beige);padding-top:16px;margin-top:auto}
+.student-results .diploma{display:flex;align-items:center;gap:16px;min-height:96px;font-size:14px;text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
+.student-results .diploma img{width:64px;height:92px;object-fit:contain;flex:none}
+.student-results .note{font-size:13px;line-height:1.7;margin:24px 0;color:var(--ink)}
+.student-results details{border-block:1px solid var(--line);padding-block:8px}
+.student-results summary{cursor:pointer;padding:16px 0;min-height:44px;font-weight:500;line-height:1.6}
+.student-results .accompanist{padding-bottom:20px}
+.student-results a:focus-visible,.student-results summary:focus-visible{outline:2px solid var(--ink);outline-offset:5px;border-radius:4px}
+@media(max-width:1000px){.student-results .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.student-results .grid{grid-template-columns:1fr;gap:16px}.student-results .result{padding:22px}.student-results{margin-block:40px 48px}.student-results h3{font-size:22px}}
