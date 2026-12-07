@@ -18,3 +18,5 @@
 .student-results a:focus-visible,.student-results summary:focus-visible{outline:2px solid var(--ink);outline-offset:5px;border-radius:4px}
 @media(max-width:1000px){.student-results .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.student-results .grid{grid-template-columns:1fr;gap:16px}.student-results .result{padding:22px}.student-results{margin-block:40px 48px}.student-results h3{font-size:22px}}
+
+.student-results button.diploma{background:transparent;border:0;padding:0;width:100%;font-family:inherit;text-align:left;cursor:pointer}
